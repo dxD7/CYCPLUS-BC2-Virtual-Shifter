@@ -31,7 +31,6 @@ py -m pip install bleak pyautogui
 
 Double-click `bc2_virtual_shifter_gui.pyw` to open the app with no terminal window.
 
-Prefer the original command-line script? `python bc2_virtual_shifter.py` still works (if it fails to connect the first time and closes, run it again).
 
 ### 🐧 Linux
 
