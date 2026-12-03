@@ -47,7 +47,11 @@ The installer works on Debian/Ubuntu, Fedora, Arch and their derivatives. On imm
 
 Key presses are sent through `uinput`, so they work on Wayland and in Steam Game Mode, not just X11. Keys must be plain names like `k`, `i`, `up` or `space`.
 
-To remove it: `bash <(curl -fsSL https://raw.githubusercontent.com/dxD7/CYCPLUS-BC2-Virtual-Shifter/main/linux/install.sh) --uninstall`
+To remove it:
+
+```
+curl -fsSL https://raw.githubusercontent.com/dxD7/CYCPLUS-BC2-Virtual-Shifter/main/linux/install.sh | bash -s -- --uninstall
+```
 
 <details>
 <summary>Linux troubleshooting</summary>
