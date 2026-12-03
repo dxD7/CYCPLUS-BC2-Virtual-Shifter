@@ -10,6 +10,7 @@ set -euo pipefail
 RAW="${BC2_RAW:-https://raw.githubusercontent.com/dxD7/CYCPLUS-BC2-Virtual-Shifter/main}"
 APP_DIR="$HOME/.local/share/bc2-shifter"
 APP="$APP_DIR/bc2_virtual_shifter_linux.py"
+ICON="$APP_DIR/bc2-shifter.png"
 BIN="$HOME/.local/bin/bc2-shifter"
 DESKTOP="$HOME/.local/share/applications/bc2-shifter.desktop"
 CONTAINER="${BC2_CONTAINER:-bc2}"
@@ -31,6 +32,7 @@ main() {
 
   say "Downloading the app"
   curl -fsSL "$RAW/linux/bc2_virtual_shifter_linux.py" -o "$APP"
+  curl -fsSL "$RAW/linux/bc2-shifter.png" -o "$ICON" || rm -f "$ICON"   # icon is optional
 
   # --- Dependencies --------------------------------------------------------
   local run
@@ -86,13 +88,16 @@ $run
 LAUNCHER
   chmod +x "$BIN"
 
+  local icon_ref="input-gaming"
+  [ -f "$ICON" ] && icon_ref="$ICON"
+
   cat > "$DESKTOP" << ENTRY
 [Desktop Entry]
 Type=Application
 Name=BC2 Shifter
 Comment=CYCPLUS BC2 virtual shifter for MyWhoosh
 Exec=$BIN
-Icon=input-gaming
+Icon=$icon_ref
 Terminal=false
 Categories=Game;Utility;
 ENTRY
