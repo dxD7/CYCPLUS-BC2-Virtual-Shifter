@@ -1,53 +1,79 @@
 ## 🚴‍♂️ BC2 Virtual Shifter Bridge
 
-A small windowed Python app that turns the CYCPLUS BC2 Bluetooth controller into a working virtual shifter for MyWhoosh.
+A small Python app that turns the CYCPLUS BC2 Bluetooth controller into a working virtual shifter for MyWhoosh.
 
-It connects to the BC2 over Bluetooth Low Energy, listens for the upshift and downshift buttons, and sends the matching keyboard presses MyWhoosh uses for its built-in virtual shifting. Everything runs in a tidy little window — no terminal, no console spam.
+It connects to the BC2 over Bluetooth, listens for the upshift and downshift buttons, and sends keyboard presses which match MyWhoosh’s built-in virtual shifting controls.
 
 Perfect for setups like a Saris H3 or any trainer that doesn’t have built-in shifting.
 
 ## 🧩 Features
 
-- One-click Start / Stop button
-- Live status indicator: gray = stopped, orange = searching / retrying, green = connected
-- Remappable keys — upshift defaults to `k`, downshift to `i` (MyWhoosh defaults), editable live in the window
-- Activity log showing the last 5 events with timestamps
-- Auto-retry: if it can’t find the BC2 or the connection drops, it keeps scanning and reconnecting on its own
-- 100 ms debounce to keep rapid shifts clean
-- Dark or light theme (flip `THEME` at the top of the file)
+- Maps upshift → `k`, downshift → `i` (MyWhoosh defaults). Both keys can be changed in the window.
+- Small window showing the connection status and your latest shifts
+- Reconnects automatically if the BC2 isn’t found or the connection drops, instead of closing
+- Runs on Windows and Linux (including Wayland and immutable distros like Bazzite)
 
 ## ⚙️ Requirements
 
-- Python 3.9+
 - A Bluetooth Low Energy (BLE) adapter
-- Two Python packages:
-
-  `py -m pip install bleak pyautogui`
+- Python 3.9+ (the Linux installer takes care of this for you)
 
 ## 🚀 How to Use
 
-1. Wake the shifter: hold both the UP (+) and DOWN (−) buttons simultaneously for about 5 seconds.
-2. Double-click `bc2_virtual_shifter_gui.pyw`.
-3. The app starts searching automatically. When the status dot turns green it’s connected and listening for shifts — if it can’t find the BC2 it tells you to hold + and − again and retries every few seconds.
-4. Open MyWhoosh (or your preferred app) and ride.
+Wake Up/Reset Shifter: Hold both the UP (+) and DOWN (-) buttons simultaneously for about 5 seconds.
+The app connects on its own. The status shows **Connected** when it is ready, then start riding in MyWhoosh (or your preferred app).
 
-Use the Stop button to pause, Start to jump back in. Closing the window stops everything cleanly.
+### 🪟 Windows
 
-## 🔧 Configuration
+```
+py -m pip install bleak pyautogui
+```
 
-The shift keys are changed right in the window — no code needed. Anything else lives in the constants at the top of the file:
+Double-click `bc2_virtual_shifter_gui.pyw` to open the app with no terminal window.
 
-- `DEVICE_NAME` — the BLE name to look for (default: `BC2`)
-- `DEBOUNCE_MS` — minimum gap between simulated keypresses (default: 100)
-- `SCAN_TIMEOUT` — how long each scan lasts (default: 10 s)
-- `RETRY_DELAY` — pause between connection attempts (default: 3 s)
-- `THEME` — `"dark"` or `"light"`
+Prefer the original command-line script? `python bc2_virtual_shifter.py` still works (if it fails to connect the first time and closes, run it again).
+
+### 🐧 Linux
+
+One-line install:
+
+```
+curl -fsSL https://raw.githubusercontent.com/dxD7/CYCPLUS-BC2-Virtual-Shifter/main/linux/install.sh | bash
+```
+
+Then open **BC2 Shifter** from your app menu, or run `bc2-shifter`.
+
+The installer works on Debian/Ubuntu, Fedora, Arch and their derivatives. On immutable distros (Bazzite, Silverblue, Kinoite) it sets up a [distrobox](https://distrobox.it) container so nothing on the base system is changed. It also sets up permission to send key presses; if it asks you to, log out and back in once.
+
+Key presses are sent through `uinput`, so they work on Wayland and in Steam Game Mode, not just X11. Keys must be plain names like `k`, `i`, `up` or `space`.
+
+To remove it: `bash <(curl -fsSL https://raw.githubusercontent.com/dxD7/CYCPLUS-BC2-Virtual-Shifter/main/linux/install.sh) --uninstall`
+
+<details>
+<summary>Linux troubleshooting</summary>
+
+| What the app says | What to do |
+|---|---|
+| **Not found. Hold + and − for 5 seconds** | Wake the BC2, and check that Bluetooth is on (`bluetoothctl power on`, or `rfkill unblock bluetooth`). |
+| **Can't reach Bluetooth service** | BlueZ isn’t running or isn’t reachable. Check that `bluetoothctl show` lists an adapter. |
+| **No access to /dev/uinput** | Log out and back in. If it persists, re-run the installer. |
+| Shifts show up but MyWhoosh doesn’t react | Make sure the MyWhoosh window has focus; the keys go to whichever window is active. |
+
+</details>
 
 ## 💡 Notes
 
-- Tested on Windows 11 with Python 3.13.9 and MyWhoosh using a Saris H3.
+Original script tested on Windows 11 with Python 3.13.9 and MyWhoosh using a Saris H3.
+Linux version tested on Bazzite (KDE, Wayland).
 
 ## 🧠 Background
 
-I bought the BC2 thinking it would just work for virtual shifting in MyWhoosh with my Saris H3 — turns out, it didn’t.
+I bought the BC2 thinking it would just work for virtual shifting in MyWhoosh with my Saris H3 — turns out, it didn’t. After a lot of trial and error (and some help from ChatGPT and Gemini), I wrote this little script to make it all work properly.
+
 Nothing fancy, but it does exactly what I needed — so I’m sharing it in case it helps someone else.
+
+The window, automatic reconnect and Linux version were added later with help from Claude.
+
+## 📄 License
+
+GPL-3.0, see [LICENSE](LICENSE).
